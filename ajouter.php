@@ -86,22 +86,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <option value="blank" disabled selected>Choisir un type de document</option>
             <option value="document">Document</option>
             <option value="favori">Favori</option>
-        </select><br><br>
+        </select>
 
         <label for="name">Écrivez un titre :</label>
-        <input type="text" name="titre" id="name" required/><br><br>
+        <input type="text" name="titre" id="name" required/>
 
         <label for="name">Entrez des mots-clés :</label>
-        <input type="text" id="mots-cles" name="mots-cles"/><br><br>
+        <input type="text" id="mots-cles" name="mots-cles"/>
 
         <label for="name">Rédigez une description :</label>
-        <input type="text" id="description" name="description"/><br><br>
+        <textarea type="text" id="description" name="description"></textarea>
 
         <label for="file" id="fileL" style="display:none;">Selectionnez votre fichier :</label>
-        <input type="file" name="fichier" id="file" accept=".pdf, .jpg, .jpeg, .png, .gif, .mp3, .mp4, .txt, .docx, .odt" style="display:none;"/><br><br>
+        <input type="file" name="fichier" id="file" accept=".pdf, .jpg, .jpeg, .png, .gif, .mp3, .mp4, .txt, .docx, .odt" style="display:none;"/>
 
         <label for="name" id="urlL" style="display:none;">Écrivez un lien :</label>
-        <input type="url" id="url" name="url" style="display:none;"/><br><br>
+        <input type="url" id="url" name="url" style="display:none;"/>
 
         <script type="text/javascript">
 

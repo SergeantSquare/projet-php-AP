@@ -24,7 +24,7 @@ $ressources=lire();
 
 foreach($ressources AS $res){
     echo '<article>';
-
+        
         echo '<h2> <img class="logo" src="img/logo-'.$res['type'].'.svg">'.$res['titre'].'</h1>';
         echo '<p><strong>Description </strong>: '.$res['description'].'</p>';
         echo '<p><strong>Mots-clés : </strong>'.$res['mots-cles'].'</p>';
