@@ -1,0 +1,39 @@
+#affichageRes {
+    display: flex;
+    flex-wrap : wrap;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+h1 {
+    text-align: center;
+    padding : 10px 0 10px 0;
+}
+
+#ajouter{
+    text-align: center;
+    width: 100px;
+    display: block;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width : 25px;
+    padding-right: 5px;
+}
+
+article {
+    flex : 0 0 30%;
+    border: solid 2px black;
+    border-radius : 20px;
+    padding: 15px;
+}
+
+article > a:not(:last-child){
+    margin-right: 5px;
+}
+
+.logo {
+    vertical-align: top;
+}
