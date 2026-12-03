@@ -40,9 +40,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
     }
 
-
-
-
     // 4. S'il n'y a aucune erreur :
     //    - téléverser le fichier (si document)
     //    - enregistrer la ressource

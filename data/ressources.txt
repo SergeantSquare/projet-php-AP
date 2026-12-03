@@ -9,12 +9,13 @@ date:"2026-10-15"
 
 id:"2"
 type:"document"
-titre:"Cours Adressage IPv4"
+titre:"Cours Adressage IPv6"
 mots-cles:"Adressage, IPv4, Cours"
 description:"Cours d'adressage IPv4 et
 notions."
 fichier:"document_2.pdf"
 date:"2026-10-15"
+url:""
 
 id:"3"
 type:"document"

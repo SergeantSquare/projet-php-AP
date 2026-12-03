@@ -6,9 +6,9 @@ $erreurs = [];          // messages d'erreur à afficher
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    print_r($_POST);
-    print_r($_FILES);
-    print_r(ext($_FILES['fichier']));
+    //print_r($_POST);
+    //print_r($_FILES);
+    //print_r(ext($_FILES['fichier']));
 
     // 2. Récupérer les saisies du formulaire
     //    (pour pouvoir les réafficher en cas d'erreur)
@@ -30,9 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
          $erreurs[] = "Le titre ne peut pas être vide.";
     }
 
-    if ($type == "document" && empty($_FILES)){
-         $erreurs[] = "Un document doit être envoyé";
-    } elseif ($type == "document" && !empty($_FILES)) {
+    if ($type == "document" && isset($_FILES) && !empty($_FILES['name'])) {
         $ext = array("pdf", "jpg", "jpeg", "png", "gif", "mp3", "mp4", "txt", "docx", "odt");
         if(!in_array(ext($_FILES['fichier']), $ext)){
             $erreurs[] = "L'extension du document est invalide.";
@@ -40,18 +38,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
     }
 
-
-
-
+    var_dump($erreurs);
+    var_dump($_FILES);
     // 4. S'il n'y a aucune erreur :
     //    - téléverser le fichier (si document)
     //    - enregistrer la ressource
     //    - rediriger vers la liste
     //    Sinon : on continue, la page se réaffiche avec les erreurs.
     if (empty($erreurs)) {
-        $id=ajouter($_POST);
-        move_uploaded_file($_FILES['fichier']['tmp_name'], "uploads/document_".$id.".".ext($_FILES['fichier']));
-        //header("Location: index.php");
+        echo "test";
+        modifier($_GET['id'],$_POST);
+        //move_uploaded_file($_FILES['fichier']['tmp_name'], "uploads/document_".$id.".".ext($_FILES['fichier']));
+        header("Location: index.php");
         exit;
     }
 }
@@ -78,18 +76,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     ?>
 
-    <form id="formD" action="ajouter.php" method="POST" enctype="multipart/form-data">
+    <form id="formD" action="modifier.php?id=<?php echo $id; ?>" method="POST" enctype="multipart/form-data">
 
-        <label for="ressourceType">Choisissez un type de ressource : </label>
-        <select name="type" id="ressourceType">
-            <?php
-            if ($res['type'] == 'document'){
-                echo "<option value=".$res['type']." disabled selected>Document</option>";
-            } else {
-                echo "<option value=".$res['type']." disabled selected>Favori</option>";
-            }
-            ?>
-        </select>
+        <input type="hidden" id="type" name="type" value="<?php echo $res['type'] ?>"/>
 
         <label for="name">Écrivez un titre :</label>
         <input type="text" name="titre" id="name" value="<?php echo $res['titre']; ?>" required/>
@@ -100,32 +89,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <label for="name">Rédigez une description :</label>
         <textarea id="description" name="description" ><?php echo $res['description']; ?></textarea>
 
-        <label for="file" id="fileL" style="display:none;">Selectionnez votre fichier :</label>
-        <input type="file" name="fichier" id="file" accept=".pdf, .jpg, .jpeg, .png, .gif, .mp3, .mp4, .txt, .docx, .odt" style="display:none;" value="<?php echo $res['fichier']; ?>"/>
-
-        <label for="name" id="urlL" style="display:none;">Écrivez un lien :</label>
-        <input type="url" id="url" name="url" style="display:none;"/>
-
-        <script type="text/javascript">
-
-            let docType = document.getElementById('ressourceType');
-
-            let doctypeValue = docType.value;
-                
-                if (doctypeValue == "document") {
-                    document.getElementById("file").style.display="block";
-                    document.getElementById("fileL").style.display="block";
-                    document.getElementById("url").style.display="none";
-                    document.getElementById("urlL").style.display="none";
-                } else {
-                    document.getElementById("file").style.display="none";
-                    document.getElementById("fileL").style.display="none";
-                    document.getElementById("url").style.display="block";
-                    document.getElementById("urlL").style.display="block";
-                }               
-            
-        </script>
-
+        <?php
+        if ($res['type'] == "document") {
+            echo "<label for='file'>Selectionnez votre fichier :</label><br>";
+            echo "<input type='file' name='fichier' accept='.pdf, .jpg, .jpeg, .png, .gif, .mp3, .mp4, .txt, .docx, .odt' value='". $res['fichier'] ."' />";
+        } else { 
+            echo "<label for='name'>Écrivez un lien :</label>";
+            echo "<input type='url' name='url'/>";
+        }
+        ?>
         <input type="submit" value="Envoyer"/>
 
     </form>
