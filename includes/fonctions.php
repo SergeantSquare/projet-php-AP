@@ -16,7 +16,7 @@ const FICHIER_GED = 'data/ressources.txt';
  * Lire tous les documents depuis le fichier texte.
  *******************************************************************/
 
-function lire() {
+function lire(string $motsCles = "") {
     // Vérifie si le fichier existe, sinon affiche un message d'erreur
     if (!file_exists(FICHIER_GED)) {
         echo "ERREUR : le fichier de données ".FICHIER_GED." n'existe pas.<br>";
@@ -90,6 +90,26 @@ function lire() {
         $documents[] = $doc;
     }
 
+    // --- Filtrage simple par mots-clés ---
+    $motsCles = strtolower(trim($motsCles));
+
+    if ($motsCles === "") {
+        return $documents; // Aucun filtre : on retourne tout (documents + favoris)
+    }
+
+    $resultats = [];
+
+    foreach ($documents as $element) {
+        $motsDoc = strtolower($element['mots-cles'] ?? '');
+
+        // Vérifie si le mot-clé (ou la phrase saisie) est présent dans mots-cles
+        if (str_contains($motsDoc, $motsCles)) {
+            $resultats[] = $element;
+        }
+    }
+
+    return $resultats;
+
     // Retourne le tableau contenant tous les documents
     return $documents;
 }
@@ -145,7 +165,7 @@ function getDocumentById($id) {
 /*******************************************************************
  * Ajouter un document.
  *******************************************************************/
-function ajouter(array $document) {
+function ajouter(array $document, array $files = []) {
     // Lit tous les documents/favoris depuis le fichier
     $documents = lire();
 
@@ -154,6 +174,11 @@ function ajouter(array $document) {
 
     // Assigne le nouvel ID au document
     $document['id'] = $nouvelId;
+
+    // AJOUT : enregistre le nom du fichier dans le tableau si c'est un document
+    if (($document['type'] ?? '') === 'document' && isset($files['fichier'])) {
+        $document['fichier'] = "document_" . $nouvelId . "." . ext($files['fichier']);
+    }
 
     // Réorganise le tableau pour que l'ID soit en première position
     if (isset($document['id'])) {

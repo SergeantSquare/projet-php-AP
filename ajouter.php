@@ -27,11 +27,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (empty($titre)){
-         $erreurs[] = "Le titre ne peut pas être vide.";
+        $erreurs[] = "Le titre ne peut pas être vide.";
     }
 
     if ($type == "document" && empty($_FILES)){
-         $erreurs[] = "Un document doit être envoyé";
+        $erreurs[] = "Un document doit être envoyé";
     } elseif ($type == "document" && !empty($_FILES)) {
         $ext = array("pdf", "jpg", "jpeg", "png", "gif", "mp3", "mp4", "txt", "docx", "odt");
         if(!in_array(ext($_FILES['fichier']), $ext)){
@@ -46,9 +46,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //    - rediriger vers la liste
     //    Sinon : on continue, la page se réaffiche avec les erreurs.
     if (empty($erreurs)) {
-        $id=ajouter($_POST);
+        $id=ajouter($_POST,$_FILES);
         move_uploaded_file($_FILES['fichier']['tmp_name'], "uploads/document_".$id.".".ext($_FILES['fichier']));
-        //header("Location: index.php");
+        header("Location: index.php");
         exit;
     }
 }
@@ -73,9 +73,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     ?>
 
     <!-- Le formulaire :
-         - un seul formulaire pour les deux types
-         - valeurs saisies réaffichées
-         - attention à l'attribut enctype pour l'envoi de fichier -->
+        - un seul formulaire pour les deux types
+        - valeurs saisies réaffichées
+        - attention à l'attribut enctype pour l'envoi de fichier -->
     <form id="formD" action="ajouter.php" method="POST" enctype="multipart/form-data">
 
         <label for="ressourceType">Choisissez un type de ressource : </label>
@@ -99,6 +99,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <label for="name" id="urlL" style="display:none;">Écrivez un lien :</label>
         <input type="url" id="url" name="url" style="display:none;"/>
+
+        <input type="hidden" id="date" name="date" value="<?php echo date("Y-m-d"); ?>"/>
 
         <script type="text/javascript">
 
@@ -131,6 +133,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     <!-- Script de bascule : afficher le champ fichier ou le champ URL selon le type
-         (penser à l'état du formulaire au chargement de la page) -->
+        (penser à l'état du formulaire au chargement de la page) -->
 </body>
 </html>

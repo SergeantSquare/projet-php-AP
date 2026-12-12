@@ -27,10 +27,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (empty($titre)){
-         $erreurs[] = "Le titre ne peut pas être vide.";
+        $erreurs[] = "Le titre ne peut pas être vide.";
     }
 
-    if ($type == "document" && isset($_FILES) && !empty($_FILES['name'])) {
+    if ($type == "document" && isset($_FILES) && $_FILES['fichier']['name']) {
         $ext = array("pdf", "jpg", "jpeg", "png", "gif", "mp3", "mp4", "txt", "docx", "odt");
         if(!in_array(ext($_FILES['fichier']), $ext)){
             $erreurs[] = "L'extension du document est invalide.";
@@ -48,7 +48,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty($erreurs)) {
         echo "test";
         modifier($_GET['id'],$_POST);
-        //move_uploaded_file($_FILES['fichier']['tmp_name'], "uploads/document_".$id.".".ext($_FILES['fichier']));
+        $id = $_GET['id'];
+        move_uploaded_file($_FILES['fichier']['tmp_name'], "uploads/document_".$id.".".ext($_FILES['fichier']));
         header("Location: index.php");
         exit;
     }
@@ -73,7 +74,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     print_r($res);
 
 
-
     ?>
 
     <form id="formD" action="modifier.php?id=<?php echo $id; ?>" method="POST" enctype="multipart/form-data">
@@ -91,7 +91,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <?php
         if ($res['type'] == "document") {
-            echo "<label for='file'>Selectionnez votre fichier :</label><br>";
+            echo "<label for='file'>Selectionnez votre fichier :</label>";
             echo "<input type='file' name='fichier' accept='.pdf, .jpg, .jpeg, .png, .gif, .mp3, .mp4, .txt, .docx, .odt' value='". $res['fichier'] ."' />";
         } else { 
             echo "<label for='name'>Écrivez un lien :</label>";
