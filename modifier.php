@@ -2,7 +2,7 @@
 // 1. Initialisation
 require_once "includes/fonctions.php";
 
-$erreurs = [];          // messages d'erreur à afficher
+$erreurs = [];  // messages d'erreur à afficher
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -38,18 +38,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
     }
 
-    var_dump($erreurs);
-    var_dump($_FILES);
     // 4. S'il n'y a aucune erreur :
     //    - téléverser le fichier (si document)
     //    - enregistrer la ressource
     //    - rediriger vers la liste
     //    Sinon : on continue, la page se réaffiche avec les erreurs.
     if (empty($erreurs)) {
-        echo "test";
         modifier($_GET['id'],$_POST);
         $id = $_GET['id'];
-        move_uploaded_file($_FILES['fichier']['tmp_name'], "uploads/document_".$id.".".ext($_FILES['fichier']));
+        if ($type == "document"){
+            move_uploaded_file($_FILES['fichier']['tmp_name'], "uploads/document_".$id.".".ext($_FILES['fichier']));
+        }
         header("Location: index.php");
         exit;
     }
@@ -66,14 +65,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
 
     <?php  
-    
     $id = $_GET['id'];
-    print_r($id);
-
     $res = getDocumentById($id);
-    print_r($res);
-
-
     ?>
 
     <form id="formD" action="modifier.php?id=<?php echo $id; ?>" method="POST" enctype="multipart/form-data">

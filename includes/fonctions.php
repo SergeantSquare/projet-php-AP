@@ -91,27 +91,40 @@ function lire(string $motsCles = "") {
     }
 
     // --- Filtrage simple par mots-clés ---
-    $motsCles = strtolower(trim($motsCles));
+    $motsCles = normaliser($motsCles);
 
     if ($motsCles === "") {
         return $documents; // Aucun filtre : on retourne tout (documents + favoris)
     }
 
+    $tbMotsClesM=explode(",", $motsCles);
+    $tbMotsClesM=array_map("normaliser",$tbMotsClesM); //Mots-clés Moteur
+    
+
+
     $resultats = [];
 
     foreach ($documents as $element) {
-        $motsDoc = strtolower($element['mots-cles'] ?? '');
+        $tbMotsClesR=explode(",", $element['mots-cles']);
+        $tbMotsClesR=array_map("normaliser", $tbMotsClesR);
+
+        $cnt = 0;
+        foreach ($tbMotsClesM as $motM) {
+            foreach ($tbMotsClesR as $motR) {
+                if ($motM == $motR) {
+                    $cnt++;
+                }
+            }
+        }
 
         // Vérifie si le mot-clé (ou la phrase saisie) est présent dans mots-cles
-        if (str_contains($motsDoc, $motsCles)) {
+        if ($cnt == count($tbMotsClesM)) {
             $resultats[] = $element;
         }
     }
 
     return $resultats;
-
-    // Retourne le tableau contenant tous les documents
-    return $documents;
+    
 }
 
 

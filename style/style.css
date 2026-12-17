@@ -1,3 +1,8 @@
+* {
+    font-family: Gill Sans, sans-serif;
+}
+
+
 #affichageRes {
     display: flex;
     flex-wrap : wrap;
@@ -24,10 +29,12 @@ h1 {
 }
 
 article {
+    position: relative; /* position: relative; pour l'ascendant qui est un repère pour le descendant en position: absolute */
     flex : 0 0 30%;
     border: solid 2px black;
     border-radius : 20px;
     padding: 15px;
+    padding-bottom: 40px;
 }
 
 article > a:not(:last-child){
@@ -36,4 +43,54 @@ article > a:not(:last-child){
 
 .logo {
     vertical-align: top;
+}
+
+#filtre-mots-cles {
+    text-align: center;
+    padding: 10px 0px 20px 0px;
+}
+
+.VMS {
+    display: flex;
+    position: absolute;
+    width: 100%;
+    bottom :10px;
+    left:0px;
+
+    justify-content: space-around;
+}
+
+.VMS a {
+    width: 15%;
+    position: relative;
+    bottom: 0px;
+    padding: 5px;
+    text-align: center;
+
+    text-decoration: none;
+    color:white;
+    border-radius: 10px;
+}
+
+.VMS a:nth-child(1) {
+    background-color: rgb(45, 102, 167) ;
+    box-shadow: 2px 2px 3px rgb(45, 102, 167);
+}
+
+.VMS a:nth-child(2) {
+    background-color: rgb(197, 142, 25);
+    box-shadow: 2px 2px 3px rgb(197, 142, 25);
+}
+
+.VMS a:nth-child(3) {
+    background-color: rgb(204, 14, 14);
+    box-shadow: rgb(204, 14, 14) 2px 2px 3px;
+}
+
+a:visited {
+    color:white;
+}
+
+footer {
+    background-color: grey;
 }

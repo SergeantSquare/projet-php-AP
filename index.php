@@ -12,7 +12,7 @@ $motsCles = isset($_POST['mots']) ? trim($_POST['mots']) : '';
     <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
-<h1>Mediabox</h1>
+<h1>Mes cours en BTS</h1>
 
 <a href="ajouter.php" id="ajouter">
     <button type="button">Ajouter une ressource</button>
@@ -48,9 +48,11 @@ if (empty($ressources)) {
             echo '<p><strong>Mots-clés : </strong>'.$res['mots-cles'].'</p>';
             echo '<p><strong>Date : </strong>'.$res['date'].'</p>';
             $chemin = $res['type'] == 'document' ? 'uploads/'.$res['fichier'] : $res['url'];
+            echo '<div class="VMS">'; //Voir, Modifier, Supprimer
             echo '<a href="'.$chemin.'" target="_blank" rel="noopener noreferrer">Voir</a>';
             echo '<a href="modifier.php?id='.$res['id'].'">Modifier</a>';
             echo '<a href="supprimer.php?id='.$res['id'].'">Supprimer</a>';
+            echo '</div>';
         echo '</article>';
     }
 }
@@ -59,5 +61,13 @@ if (empty($ressources)) {
 echo '</div>';
 
 ?>
+
+<footer>
+    <div id="footer">
+        <h4>Copyright @Mediabox</h4>
+    </div>
+</footer>
+
+
 </body>
 </html>

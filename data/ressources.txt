@@ -27,10 +27,10 @@ date:"2026-10-15"
 
 id:"5"
 type:"document"
-titre:"TP2, Données, Personnelles"
-mots-cles:"TP2, Données, Personnelles"
+titre:"TP2 - Données Personnelles"
+mots-cles:"TP2, Données, Personnelles, Sensibles"
 description:"2e TP concernant les
-données personnelles."
+données personnelles et les règles les concernant"
 fichier:"document_5.pdf"
 date:"2026-10-15"
 
@@ -47,27 +47,25 @@ id:"7"
 type:"favori"
 titre:"10 règles d’or en matière de sécurité numérique"
 mots-cles:"cybersécurité, numérique, mot de passe, mail, virus, malware"
-description:"La réduction des risques induits par l’usage des technologies
-numériques :repose d’abord sur le respect de bonnes pratiques à adopter.
-À elles seules, ces dix règles d’or vous protègeront de la majorité des risques
+description:"À elles seules, ces dix règles d’or vous protègeront de la majorité des risques
 numériques qui pèsent sur vos usages personnels ou professionnels."
-url:"https://cyber.gouv.fr/10-regles-dor-en-matiere-de-securite-numerique"
+url:""
 date:"2025-08-07"
 
 id:"8"
 type:"document"
 titre:"Rédiger son CV"
 mots-cles:"Rédiger son CV"
-description:"fdfqf"
+description:"Rédaction d'un CV"
 url:""
 date:"2026-12-12"
 fichier:"document_8.pdf"
 
 id:"9"
 type:"favori"
-titre:"git switch Documentation"
-mots-cles:"Documentation, Git"
-description:"git switch Documentation parce que c'est bien"
+titre:"Git Switch Documentation"
+mots-cles:"Documentation, Git, Switch"
+description:"Documentation de la commande git switch et tous ses paramètres."
 url:"https://git-scm.com/docs/git-switch"
 date:"2026-12-12"
 

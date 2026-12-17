@@ -6,10 +6,6 @@ $erreurs = [];          // messages d'erreur à afficher
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    print_r($_POST);
-    print_r($_FILES);
-    print_r(ext($_FILES['fichier']));
-
     // 2. Récupérer les saisies du formulaire
     //    (pour pouvoir les réafficher en cas d'erreur)
     $type        = $_POST["type"] ?? "";

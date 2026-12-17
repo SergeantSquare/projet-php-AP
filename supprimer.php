@@ -34,16 +34,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <?php
     $ressources=lire();
     $id = $_GET['id'];
-    print_r($id);
-
     $res = getDocumentById($id);
-    print_r($res);
 
     echo '<h2> <img class="logo" src="img/logo-'.$res['type'].'.svg">'.$res['titre'].'</h2>';
 
 ?>
 
-<form id="suppresion" action="supprimer.php?id=<?php echo $id; ?>" method="POST">
+<form id="suppresion" action="supprimer.php?id= <?php echo $id; ?>" method="POST">
 
         <input type="submit" name="annuler" value="annuler"/>
 
