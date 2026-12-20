@@ -1,0 +1,198 @@
+* {
+    font-family: Gill Sans, sans-serif;
+}
+
+
+#affichageRes {
+    display: flex;
+    flex-wrap : wrap;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+h1 {
+    text-align: center;
+    padding : 10px 0 10px 0;
+}
+
+#ajouter{
+    text-align: center;
+    width: 100px;
+    display: block;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width : 25px;
+    padding-right: 5px;
+}
+
+article {
+    position: relative; /* position: relative; pour l'ascendant qui est un repère pour le descendant en position: absolute */
+    flex : 0 0 30%;
+    border: solid 2px black;
+    border-radius : 20px;
+    padding: 15px;
+    padding-bottom: 40px;
+}
+
+article > a:not(:last-child){
+    margin-right: 5px;
+}
+
+.logo {
+    vertical-align: top;
+}
+
+#filtre-mots-cles {
+    text-align: center;
+    padding: 10px 0px 20px 0px;
+}
+
+#formD {
+	display:flex;
+	width: 400px;
+	margin:auto;	
+	justify-content:center;
+	flex-direction:column;	
+}
+
+label {
+    font-weight:bold;
+}
+
+#formD label:not(:first-of-type), #formD input:last-of-type{
+	margin-top:20px;
+}
+
+#formD input:last-of-type {
+	margin-left:auto;
+	margin-right:auto;
+	width:33%;
+}
+
+#ressourceType {
+	height:21px;
+}
+
+#formD textarea {
+	height:150px;
+}
+
+#bAjouter {
+    border-radius: 10px;
+    border: none;
+    padding: 5px 10px 5px 10px;
+
+    cursor: pointer;
+
+    color: white;
+    background-color: rgb(55, 117, 31);
+    box-shadow: 2px 2px 2px rgb(55, 117, 31);
+}
+
+#filtrer {
+    border-radius: 10px;
+    border: 1px solid black;
+    padding: 5px 10px 5px 10px;
+
+    cursor: pointer;
+
+    color: black;
+    background-color: white;
+    box-shadow: 2px 2px 2px black;
+}
+
+.VMS {
+    display: flex;
+    position: absolute;
+    width: 100%;
+    bottom :15px;
+    left:0px;
+
+    justify-content: space-around;
+}
+
+.VMS a {
+    width: 15%;
+    position: relative;
+    bottom: 0px;
+    padding: 5px;
+    text-align: center;
+
+    text-decoration: none;
+    color:white;
+    border-radius: 10px;
+}
+
+.VMS a:nth-child(1) {
+    background-color: rgb(45, 102, 167) ;
+    box-shadow: 2px 2px 2px rgb(45, 102, 167);
+}
+
+.VMS a:nth-child(2) {
+    background-color: rgb(197, 142, 25);
+    box-shadow: 2px 2px 2px rgb(197, 142, 25);
+}
+
+.VMS a:nth-child(3) {
+    background-color: rgb(204, 14, 14);
+    box-shadow: 2px 2px 2px rgb(204, 14, 14) ;
+}
+
+#suppresion {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    position: absolute;
+    bottom: 10px;
+}
+
+#suppresion input {
+    border-radius: 10px;
+    border: none;
+    padding: 5px 10px 5px 10px;
+    cursor: pointer;
+    color: white;
+}
+
+#suppresion input:first-child{
+    background-color: rgb(55, 117, 31);
+    box-shadow: 2px 2px 2px rgb(55, 117, 31);
+}
+
+#suppresion input:last-child{
+    background-color: rgb(204, 14, 14);
+    box-shadow: 2px 2px 2px rgb(204, 14, 14) ;
+}
+
+
+a:visited {
+    color:white;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    margin-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.footer nav {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #111827;
+}
